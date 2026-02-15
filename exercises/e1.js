@@ -14,9 +14,10 @@
 */
 
 // Your code goes here
-
-
-
+function logMessage () {
+ console.log ("Hello World");
+}
+logMessage("Hello World");
 
 /**
  * =============================================================
@@ -30,9 +31,11 @@
 */
 
 // Your code goes here...
+function logMyMessage (message) {
+  console.log (message);
+}
 
-
-
+logMyMessage ("My message");
 
 /**
  * ===============================================================
@@ -45,7 +48,10 @@
 */
 
 // Your code goes here...
-
+function logMessageWithMyName (myName) {
+  console.log (`My name is ${myName}!`);
+}
+logMessageWithMyName ("Andrey");
 
 
 
@@ -54,15 +60,17 @@
  * Create a function that works as follows:
   * the function name is 'logMyInfo' strictly.
   * The function MUST use NAMED function syntax.
-  * The function of logs a message of 'My name is <name>. I am <age> years old!'.
+  * The function logs a message of 'My name is <name>. I am <age> years old!'.
   * The name is a string value passed as an argument.
   * The age is a number value passed as an argument.
  * logMyInfo('Andrey', 18) => 'My name is Andrey. I am 18 years old!'
 */
 
 // Your code goes here...
-
-
+function logMyInfo (name, age) {
+console.log (`My name is ${name}. I am ${age} years old!`);
+}
+logMyInfo("Andrey", 18);
 
 
 // === TEST YOURSELF ===
@@ -79,4 +87,6 @@ const f = {
   logMyInfo: logMyInfo || undefined
 }
 
+
 export { f };
+

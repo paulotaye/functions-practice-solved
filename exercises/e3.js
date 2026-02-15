@@ -14,10 +14,24 @@
  * doesArrayIncludeItemsBetweenVals([2, 4, 2], 5, 10) => false
  */
 
+
 // Your code goes here...
+function doesArrayIncludeItemsBetweenVals(arr, val1, val2) {
+if (!arr.length) return false;
+for (let element of arr) {
+  if (element > val1 && element < val2) {
+  return true;
+}
+}
+return false;
+}
 
+const result1 = doesArrayIncludeItemsBetweenVals([2, 4, 2], 3, 5)
 
+const result2 = doesArrayIncludeItemsBetweenVals([2, 4, 2], 5, 10)
 
+console.log (result1);
+console.log (result2);
 
 /**
  * ====================================================
@@ -35,9 +49,40 @@
  */
 
 // Your code goes here...
+// Named function: getValueWithConditionOne;
+function getValueWithConditionOne(num1, num2) {
+  if (num1 === 40 && num2 === 40) {
+    return num1 + num2;  }
+    else 
+    return (num1 + num2) * 2;
+}
+
+console.log (getValueWithConditionOne(40, 40))
+console.log (getValueWithConditionOne(20, 30))
 
 
+// Arrow Function name: getValueWithConditionTwo;
+const getValueWithConditionTwo = (num1, num2) => {
+  if (num1 === 40 && num2 === 40) {
+    return num1 + num2;  }
+    else 
+    return (num1 + num2) * 2;
+}
 
+console.log(getValueWithConditionTwo(40, 40))
+console.log(getValueWithConditionTwo(20, 30))
+
+
+// Variable name for the function expression: getValueWithConditionThree;
+const getValueWithConditionThree = function (num1, num2) {
+  if (num1 === 40 && num2 === 40) {
+    return num1 + num2;  }
+    else 
+    return (num1 + num2) * 2;
+}
+
+console.log(getValueWithConditionThree(40, 40))
+console.log(getValueWithConditionThree(20, 30))
 
 // === TEST YOURSELF ===
 // Once you're finished run the test with "npm run test-3"
@@ -52,4 +97,5 @@ const f = {
   getValueWithConditionTwo: getValueWithConditionTwo || undefined,
   getValueWithConditionThree: getValueWithConditionThree || undefined,
 }
-export { f };
+
+export { f }

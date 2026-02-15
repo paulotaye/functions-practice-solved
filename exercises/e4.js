@@ -9,10 +9,14 @@
  * splitFirstAndLastNames('John Smith') => ['John', 'Smith']
  */
 
+/* Original Unsolved Code:
 function splitFirstAndLastNames(str) {
   return str.split(' ');
-}
+  } */
 
+const splitFirstAndLastNames = (str) => str.split(" ");
+
+console.log(splitFirstAndLastNames("John Smith"));
 
 /** =========================
  * The personAge() constant is assigned to a function, that takes an object of person Data as the argument.
@@ -20,10 +24,16 @@ function splitFirstAndLastNames(str) {
  * personAge({ id: 1, name: 'Someone', age: 32}) => 32
  */
 
+/* Original Unsolved Code:
 const personAge = function(personObject) {
   return personObject.age;
-}
+} */
 
+const personAge = function (person) {
+  return person.age;
+};
+
+console.log(personAge({ id: 1, name: `Jack`, age: 32 }));
 
 /** =========================
  * The isNameInArray function takes an array and string of name as the arguments.
@@ -32,10 +42,21 @@ const personAge = function(personObject) {
  * isNameInArray(['Jon', 'Michael', 'Andrey'], 'James') => false;
  */
 
+/* Original Unsolved Code:
 const isNameInArray = function(arr, name) {
   return arr.includes(name);
-}
+} */
 
+const isNameInArray = function (arr, name) {
+  if (!arr.length) return false;
+  for (let element of arr) {
+    if (element === name) return true;
+  }
+  return arr.includes(name);
+};
+
+console.log(isNameInArray(["Jon", "Michael", "Andrey"], "Michael"));
+console.log(isNameInArray(["Jon", "Michael", "Andrey"], "James"));
 
 /** =========================
  * The logTimer function takes a number as the arguments.
@@ -44,6 +65,7 @@ const isNameInArray = function(arr, name) {
  * !!! Hint: There are two functions to refactor !!!
  */
 
+/* Original Unsolved Code:
 const logSecondsUpToMax = function(max) {
   let i = 0;
   const timer = setInterval(function() {
@@ -54,14 +76,25 @@ const logSecondsUpToMax = function(max) {
     }
   }, 1000);
 }
+ */
 
+const logSecondsUpToMax = (max) => {
+  let i = 0;
+  const timer = setInterval(() => {
+    if (i >= max) {
+      clearInterval(timer);
+    }
 
+    console.log((i += 1));
+  }, 1000);
+};
+
+logSecondsUpToMax(9);
 
 // === TEST YOURSELF ===
 // Once you're finished run the test with "npm run test-4"
 // If the test has all tests passed, switch to the next exercise file
 // If any of the tests fails, refactor the code and run the test command after you've fixed the function
-
 
 // Do not delete or change the lines beneath
 const f = {
@@ -69,5 +102,6 @@ const f = {
   personAge: personAge || undefined,
   isNameInArray: isNameInArray || undefined,
   logSecondsUpToMax: logSecondsUpToMax || undefined,
-}
-export { f }
+};
+
+export { f };
